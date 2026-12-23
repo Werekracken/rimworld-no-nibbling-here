@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The button on a growing zone. It sits beside RimWorld's own "Allow sowing" and "Allow cutting". -->
+  <NNH_AllowNibbling>Allow nibbling</NNH_AllowNibbling>
+  <NNH_AllowNibblingDesc>When disabled, your pets and livestock won't eat anything in this zone: crops, wild plants, or food lying on the ground. They can still walk through it.\n\nMake sure they have other food. They'd rather starve than eat here.</NNH_AllowNibblingDesc>
+
+  <!-- Mod settings. -->
+  <NNH_Setting_AllowInNewZones>Allow nibbling in new growing zones</NNH_Setting_AllowInNewZones>
+  <NNH_Setting_AllowInNewZonesDesc>What new growing zones start with. Zones you already have don't change.</NNH_Setting_AllowInNewZonesDesc>
+
+</LanguageData>
