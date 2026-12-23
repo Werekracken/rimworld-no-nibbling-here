@@ -52,6 +52,7 @@ Sometimes AI assistance is used for code and documentation, but not for art or a
 
 ```
 About/About.xml                  Mod metadata
+About/Preview.png                The preview for the Workshop and the mod list
 CHANGELOG.md                     What changed in each release
 PLAYTESTING.md                   How to build the mod and test it in RimWorld
 TRANSLATING.md                   How to translate the mod
@@ -99,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
 
 It checks formatting and code style (`.editorconfig`), runs .NET's analyzers with warnings treated as errors, builds the mod, and runs the tests. `powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1 -Fix` applies formatting fixes. The tests cover:
 
-- **The mod's XML and text:** every file is valid, every text key the code uses exists in English, translations use only keys and arguments that English has, and the mod list and the Workshop page open with the same words.
+- **The mod's XML and text:** every file is valid, every text key the code uses exists in English, translations use only keys and arguments that English has, the mod list and the Workshop page open with the same words, and the preview is a PNG under 1 MB.
 - **RimWorld itself** (integration tests): every patch applies to the installed game's code, the game has no new ways to start a meal, gravships keep zone IDs, and the picture the mod borrows exists. Run the checks after every RimWorld update. They're skipped where RimWorld isn't installed. Set `RIMWORLD_DIR` if it isn't in the default Steam folder.
 
 What animals really do, the button, and saving can only be checked in-game, with the checklist in [PLAYTESTING.md](PLAYTESTING.md).
@@ -110,7 +111,7 @@ GitHub CI runs the same checks on every pull request, except building the mod it
 
 The published mod is `About/`, `1.7/`, `Languages/`, and `LICENSE`. RimWorld's Workshop uploader uploads everything in the mod's folder, so upload from the folder that `Tools/LinkMod.ps1` sets up (see [PLAYTESTING.md](PLAYTESTING.md)), which holds only those. Never upload the whole repository: when you build, `Source/NoNibblingHere/obj/` holds build metadata with local file paths.
 
-Before the first upload, add a Workshop preview as `About/Preview.png` (under 1 MB). It can be a GIF under that name: Steam keeps GIFs animated, but RimWorld's own mod list can't show them.
+`About/Preview.png` is the Workshop preview, which must stay under 1 MB. RimWorld's own mod list shows it too.
 
 The first upload writes `About/PublishedFileId.txt`. Commit it: it ties future uploads to the same Workshop page.
 

@@ -87,6 +87,15 @@ namespace NoNibblingHere.Tests
             Assert.Equal(modList.Split('\n')[0].Trim(), Regex.Replace(workshop, @"\[/?\w+\]", "").Trim());
         }
 
+        [Fact]
+        public void The_preview_is_a_PNG_that_Steam_accepts()
+        {
+            byte[] preview = File.ReadAllBytes(Path.Combine(Root, "About", "Preview.png"));
+
+            Assert.Equal(new byte[] { 0x89, 0x50, 0x4E, 0x47 }, preview[..4]);
+            Assert.InRange(preview.Length, 1, 1_000_000);
+        }
+
         private static HashSet<string> KeysUsedInCode()
         {
             var keys = ModText.SourceFiles()
