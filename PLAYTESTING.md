@@ -45,30 +45,23 @@ Don't use `Remove-Item` for this. `Mods\NoNibblingHere` is a junction, and Windo
 
 The mod writes nothing to the log when all is well.
 
-## 4. Set up a test map
+## 4. Test it
 
-To test an existing save, use a copy of one made without the mod.
+Watch for red errors in the log as you go. The quickest way to see the mod work:
 
-1. Start a new colony, or load a save. Make two growing zones side by side, at least 5×5 each, in the open. Turn **Allow nibbling** on in one and leave it off in the other.
-2. Fill them with crops: open **Debug actions**, search for "spawn", choose **Spawn thing**, pick `Plant_Corn` or `Plant_Haygrass`, and click cells in both zones. Then use **Grow plant to maturity** on them, because animals only eat plants that are nearly grown.
-3. Get some animals: **Spawn pawn** in Debug actions, then **Tame animal**. Useful ones:
-   - a **hare**: eats growing plants and doesn't need a pen
-   - a **labrador**: doesn't eat growing plants, so it's good for testing food on the ground
-4. To make an animal eat right away: open **Debug actions**, search for **Nibble now** (under "No Nibbling Here"), and click the animal.
-   - It makes the animal hungry, runs the same search a hungry animal would, sends it to eat, and says what it chose. If there's nothing it can eat, it says so.
-   - To keep the action handy, pin it: click the pin beside it in the debug actions list, then turn on the **dev palette** from the debug toolbar.
-   - The animal takes the closest food it's allowed, including wild grass. If it's standing in a zone with nibbling off, it leaves the zone to eat.
+1. Pause the game. Open **Debug actions**, choose **Tame animal**, and click a wild animal that eats plants.
+2. Lay down a large growing zone under the animal. New zones start with nibbling off.
+3. Open **Debug actions** again, search for **Nibble now** (under "No Nibbling Here"), and click the animal. This makes it hungry, sends it to eat, and says what it chose.
+4. Unpause. The animal runs out of the zone to eat.
 
-## 5. What to check
+Then check the rest:
 
-The automated tests can't check what happens in the game, so these cover the main behavior. Watch for red errors in the log as you go.
-
-- [ ] **Zones:** in a save made without the mod, the growing zones have **Allow nibbling** on. A new zone has it off.
-- [ ] **Crops:** use **Nibble now** on a hare in the zone with nibbling off. It leaves to eat somewhere else. Turn nibbling on, and it eats there.
-- [ ] **Food on the ground:** drop some corn in the zone with nibbling off. **Nibble now** on a labrador never picks it. Turn nibbling on, and it does.
+- [ ] **Allowing nibbling:** turn on **Allow nibbling** in the zone. **Nibble now** on an animal standing among grown plants there lets it eat in the zone.
 - [ ] **Already eating:** turn nibbling off while an animal is eating in the zone. It stops.
-- [ ] **Pen numbers:** put a growing zone inside a pen and select the pen marker. **Nutrition growth** drops when you turn nibbling off in the zone, and comes back when you turn it on.
+- [ ] **Food on the ground:** with nibbling off, drop some corn in the zone (**Spawn thing** in Debug actions). **Nibble now** never picks it.
+- [ ] **Pen numbers:** put a growing zone inside a pen and select the pen marker. **Nutrition growth** is lower with nibbling off than on. The numbers only update while the game is running, so unpause after each change.
 - [ ] **Saving:** save and load. Every zone keeps its setting.
+- [ ] **Existing saves:** in a copy of a save made without the mod, the growing zones have **Allow nibbling** on.
 
 ## Iterating
 
@@ -76,7 +69,7 @@ The automated tests can't check what happens in the game, so these cover the mai
 2. Rebuild: `dotnet build Source\NoNibblingHere -c Release`. Without this, changes to text and XML show up in the game, but changes to C# code don't.
 3. Start RimWorld again. The links mean it picks up the new build automatically.
 
-Tip: save your test map with the name `autostart`. With Development mode on, RimWorld loads that save by itself at launch, so you skip the main menu.
+Tip: name a save `autostart`. With Development mode on, RimWorld loads that save by itself at launch, so you skip the main menu.
 
 ## Reporting problems
 

@@ -9,11 +9,11 @@
   <url>https://github.com/Werekracken/rimworld-no-nibbling-here</url>
   <!-- RimWorld's own goat, loaded from the game, so no art is copied into the mod. -->
   <modIconPath>Things/Pawn/Animal/Goat/GoatFemale_east</modIconPath>
-  <description>Tired of your animals eating the crops? Choose which growing zones your pets and livestock can eat from. Select a growing zone and turn off Allow nibbling, and they'll leave everything in it alone.
+  <description>Tired of your animals eating the crops? With this mod, your pets and livestock leave everything in new growing zones alone. To let them eat in a zone, select it and turn on Allow nibbling.
 
 It covers the crops, any wild plants among them, and food lying on the ground. Only eating changes: animals can still walk through the zone, and their pens and allowed areas work as normal. You can change several zones at once by selecting them together.
 
-New growing zones start with nibbling off, which you can change in Mod settings. In zones you made before adding the mod, turn it off yourself.
+You can change what new zones start with in Mod settings. Growing zones made before you added the mod still allow nibbling, so turn it off in any you want to protect.
 
 Requires Harmony.</description>
   <supportedVersions>

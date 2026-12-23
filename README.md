@@ -1,6 +1,6 @@
 # No Nibbling Here
 
-A RimWorld 1.7 mod that lets you choose which growing zones your pets and livestock can eat from. Select a growing zone and turn off **Allow nibbling**, and your animals leave everything in it alone.
+A RimWorld 1.7 mod that stops your pets and livestock eating in your growing zones. They leave everything in new growing zones alone. To let them eat in a zone, select it and turn on **Allow nibbling**.
 
 ## Requirements
 
@@ -11,13 +11,13 @@ No expansions are needed.
 
 ## How it works
 
+- **New zones start with nibbling off.** You can change that in **Options → Mod settings → No Nibbling Here**. Growing zones made before you added the mod still allow nibbling, so turn it off in any you want to protect.
 - **A button on each growing zone.** **Allow nibbling** sits beside RimWorld's own **Allow sowing** and **Allow cutting**, and works the same way. Select several zones to change them together. If their settings differ, a click changes only the ones that match the button.
 - **It covers everything in the zone:** the crop, wild plants growing among it, and any food lying on the ground, whether or not it was grown there. The last one matters because dogs, for example, don't eat growing plants, but do eat harvested vegetables before anyone hauls them.
 - **Only eating changes.** Animals can still walk through the zone. Pens and allowed areas work as normal.
 - **Animals look elsewhere.** A hungry animal goes to the closest food it's allowed to eat, as if the zone weren't there. It never sets off for food it can't have.
 - **They'd rather starve.** Even a starving animal won't eat where nibbling is off, so make sure there's other food. RimWorld's usual alerts for hungry animals still appear.
 - **Animals already eating stop.** When you turn nibbling off, animals that are eating in the zone, or on their way to, look for other food.
-- **New zones start with nibbling off.** You can change that in **Options → Mod settings → No Nibbling Here**. It only affects zones you make after adding the mod, so turn nibbling off yourself in any older ones you want to protect.
 - **It's saved with your game** and belongs to the zone: it stays the same when you expand, shrink, or rename the zone, or when a gravship carries it to a new map.
 
 ### Which animals
