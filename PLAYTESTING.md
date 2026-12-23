@@ -18,7 +18,7 @@ This compiles the C# code to `1.7\Assemblies\NoNibblingHere.dll`. RimWorld loads
 
 ## 2. Link the mod into RimWorld's Mods folder (once)
 
-RimWorld finds local mods in its `Mods` folder. Rather than copying files after every build, link them, so RimWorld always sees the latest files the next time it starts. Changes to C# code still need a build first. It doesn't need administrator rights. From the repository folder:
+RimWorld finds local mods in its `Mods` folder. Rather than copying files after every build, link them, so RimWorld always sees the latest files the next time it starts. Changes to C# code still need a build first. Linking doesn't need administrator rights. From the repository folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ./Tools/LinkMod.ps1
@@ -47,37 +47,28 @@ The mod writes nothing to the log when all is well.
 
 ## 4. Set up a test map
 
-**Do the first check below before anything else** if you want to test an existing save: it needs a save made without the mod. Work on a copy of any save you care about.
+To test an existing save, use a copy of one made without the mod.
 
-1. Start a new colony, or load a save. Make two growing zones side by side, at least 5×5 each, in the open.
+1. Start a new colony, or load a save. Make two growing zones side by side, at least 5×5 each, in the open. Turn **Allow nibbling** on in one and leave it off in the other.
 2. Fill them with crops: open **Debug actions**, search for "spawn", choose **Spawn thing**, pick `Plant_Corn` or `Plant_Haygrass`, and click cells in both zones. Then use **Grow plant to maturity** on them, because animals only eat plants that are nearly grown.
 3. Get some animals: **Spawn pawn** in Debug actions, then **Tame animal**. Useful ones:
-   - a **hare** or **guinea pig**: a pet that eats growing plants and doesn't need a pen
-   - a **goat** or **cow**: a pen animal
-   - a **labrador**: doesn't eat growing plants, but eats harvested corn
+   - a **hare**: eats growing plants and doesn't need a pen
+   - a **labrador**: doesn't eat growing plants, so it's good for testing food on the ground
 4. To make an animal eat right away: open **Debug actions**, search for **Nibble now** (under "No Nibbling Here"), and click the animal.
    - It makes the animal hungry, runs the same search a hungry animal would, sends it to eat, and says what it chose. If there's nothing it can eat, it says so.
    - To keep the action handy, pin it: click the pin beside it in the debug actions list, then turn on the **dev palette** from the debug toolbar.
-   - The animal takes the closest food it's allowed, so put it right beside the zone you're testing. Wild grass counts as food too.
+   - The animal takes the closest food it's allowed, including wild grass. If it's standing in a zone with nibbling off, it leaves the zone to eat.
 
 ## 5. What to check
 
-Watch for red errors in the log while you go through these.
+The automated tests can't check what happens in the game, so these cover the main behavior. Watch for red errors in the log as you go.
 
-- [ ] **Existing save:** load a save made without the mod. Its growing zones all have **Allow nibbling** on.
-- [ ] **New zones:** draw a new growing zone. **Allow nibbling** is off.
-- [ ] **The setting:** turn on **Options → Mod settings → No Nibbling Here → Allow nibbling in new growing zones**. The next new zone has it on, and zones you already had don't change. The setting is still there after restarting RimWorld.
-- [ ] **A pet:** put a hare beside a zone with nibbling off, with an allowed zone a little farther away. **Nibble now** sends it to the allowed zone (or to wild grass), never to the closer one. Turn nibbling on, and it eats there.
-- [ ] **A pen animal:** the same with a goat, in a pen with both zones inside.
-- [ ] **Harvested food:** drop some corn in a zone with nibbling off (**Spawn thing** or harvest some). **Nibble now** on a labrador never picks it. Turn nibbling on, and it does.
-- [ ] **Already eating:** turn nibbling off while an animal is eating in the zone. It stops and goes elsewhere.
-- [ ] **Several zones:** select two zones (hold Shift). One click changes both. If one is on and the other off, the click changes only those that match the button, the same as **Allow sowing**.
-- [ ] **Nothing else to eat:** shut an animal in a small walled or fenced space where the only food is a zone with nibbling off. **Nibble now** says it found nothing. Leave it at high speed: it goes hungry without eating the crop, and the log stays free of errors. RimWorld's hungry animal alert appears.
-- [ ] **Walking:** animals still wander through the zone.
-- [ ] **Pen numbers:** select the pen marker. **Nutrition growth** drops when you turn nibbling off in a zone inside the pen, and comes back when you turn it on. The pen's size stays the same.
-- [ ] **Saving:** save and load. Every zone has the setting it had. Expand and shrink a zone: it keeps its setting.
-- [ ] **Wild animals:** **Nibble now** on a wild hare beside the zone still sends it to the crop.
-- [ ] **Gravship (with Odyssey, if you have one handy):** a growing zone on the ship keeps its setting after you land.
+- [ ] **Zones:** in a save made without the mod, the growing zones have **Allow nibbling** on. A new zone has it off.
+- [ ] **Crops:** use **Nibble now** on a hare in the zone with nibbling off. It leaves to eat somewhere else. Turn nibbling on, and it eats there.
+- [ ] **Food on the ground:** drop some corn in the zone with nibbling off. **Nibble now** on a labrador never picks it. Turn nibbling on, and it does.
+- [ ] **Already eating:** turn nibbling off while an animal is eating in the zone. It stops.
+- [ ] **Pen numbers:** put a growing zone inside a pen and select the pen marker. **Nutrition growth** drops when you turn nibbling off in the zone, and comes back when you turn it on.
+- [ ] **Saving:** save and load. Every zone keeps its setting.
 
 ## Iterating
 
@@ -85,7 +76,7 @@ Watch for red errors in the log while you go through these.
 2. Rebuild: `dotnet build Source\NoNibblingHere -c Release`. Without this, changes to text and XML show up in the game, but changes to C# code don't.
 3. Start RimWorld again. The links mean it picks up the new build automatically.
 
-Tip: make a save beside your zones and name it `autostart`. With Development mode on, RimWorld loads it straight away at launch.
+Tip: save your test map with the name `autostart`. With Development mode on, RimWorld loads that save by itself at launch, so you skip the main menu.
 
 ## Reporting problems
 

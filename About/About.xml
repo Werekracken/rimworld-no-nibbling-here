@@ -11,9 +11,9 @@
   <modIconPath>Things/Pawn/Animal/Goat/GoatFemale_east</modIconPath>
   <description>Tired of your animals eating the crops? Choose which growing zones your pets and livestock can eat from. Select a growing zone and turn off Allow nibbling, and they'll leave everything in it alone.
 
-It covers the crops, any wild plants among them, and harvested food still lying in the field. Only eating changes: animals can still walk through the zone, and their pens and allowed areas work as normal. You can change several zones at once by selecting them together.
+It covers the crops, any wild plants among them, and food lying on the ground. Only eating changes: animals can still walk through the zone, and their pens and allowed areas work as normal. You can change several zones at once by selecting them together.
 
-New growing zones start with nibbling off, which you can change in Mod settings. When you add the mod to an existing save, the zones you already have still allow nibbling, so a herd that grazes on one won't go hungry.
+New growing zones start with nibbling off, which you can change in Mod settings. In zones you made before adding the mod, turn it off yourself.
 
 Requires Harmony.</description>
   <supportedVersions>

@@ -21,9 +21,7 @@ Languages/
 
 Use the name of RimWorld's own language folder, such as `French (Français)`, or just the part before the bracket, such as `French`. RimWorld ignores a folder it doesn't recognize.
 
-## Arguments in braces
-
-Text in braces, such as `{0}` and `{1}`, is filled in by RimWorld with text that's already translated. Keep every one, but move them wherever your grammar needs them. Don't add arguments the English text doesn't have.
+## Line breaks
 
 `\n` starts a new line. Keep it.
 
@@ -31,4 +29,4 @@ Text in braces, such as `{0}` and `{1}`, is filled in by RimWorld with text that
 
 In RimWorld, switch to your language, select a growing zone and hover over the **Allow nibbling** button, then look at **Options → Mod settings → No Nibbling Here**.
 
-If you have the .NET SDK, `dotnet test Tests/NoNibblingHere.Tests` checks every translation for keys that don't exist in English, arguments RimWorld can't fill in, missing number arguments, and folder names RimWorld won't recognize.
+If you have the .NET SDK, `dotnet test Tests/NoNibblingHere.Tests` checks every translation for keys that don't exist in English and folder names RimWorld won't recognize.

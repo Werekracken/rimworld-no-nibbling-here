@@ -31,19 +31,6 @@ namespace NoNibblingHere.Tests
         }
     }
 
-    /// <summary>A theory that needs RimWorld installed, and is skipped where it isn't.</summary>
-    [AttributeUsage(AttributeTargets.Method)]
-    public sealed class RimWorldTheoryAttribute : TheoryAttribute
-    {
-        public RimWorldTheoryAttribute()
-        {
-            if (!GameInstall.Found)
-            {
-                Skip = GameInstall.SkipReason;
-            }
-        }
-    }
-
     /// <summary>The repo's root folder: the one with About/About.xml.</summary>
     internal static class RepoRoot
     {

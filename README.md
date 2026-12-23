@@ -11,13 +11,13 @@ No expansions are needed.
 
 ## How it works
 
-- **A button on each growing zone.** **Allow nibbling** sits beside RimWorld's own **Allow sowing** and **Allow cutting**, and works the same way. With several zones selected, it changes all of them that have the same setting as the one shown.
-- **It covers everything in the zone:** the crop, wild plants growing among it, and food lying on the ground. The last one matters because dogs, for example, don't eat growing plants, but do eat harvested vegetables before anyone hauls them.
+- **A button on each growing zone.** **Allow nibbling** sits beside RimWorld's own **Allow sowing** and **Allow cutting**, and works the same way. Select several zones to change them together. If their settings differ, a click changes only the ones that match the button.
+- **It covers everything in the zone:** the crop, wild plants growing among it, and any food lying on the ground, whether or not it was grown there. The last one matters because dogs, for example, don't eat growing plants, but do eat harvested vegetables before anyone hauls them.
 - **Only eating changes.** Animals can still walk through the zone. Pens and allowed areas work as normal.
 - **Animals look elsewhere.** A hungry animal goes to the closest food it's allowed to eat, as if the zone weren't there. It never sets off for food it can't have.
 - **They'd rather starve.** Even a starving animal won't eat where nibbling is off, so make sure there's other food. RimWorld's usual alerts for hungry animals still appear.
 - **Animals already eating stop.** When you turn nibbling off, animals that are eating in the zone, or on their way to, look for other food.
-- **New zones start with nibbling off.** You can change that in **Options → Mod settings → No Nibbling Here**. When you add the mod to an existing save, the zones you already have still allow nibbling, because some may be there for grazing.
+- **New zones start with nibbling off.** You can change that in **Options → Mod settings → No Nibbling Here**. It only affects zones you make after adding the mod, so turn nibbling off yourself in any older ones you want to protect.
 - **It's saved with your game** and belongs to the zone: it stays the same when you expand, shrink, or rename the zone, or when a gravship carries it to a new map.
 
 ### Which animals
@@ -27,21 +27,17 @@ All animals that belong to your colony, whether they're pets, livestock in a pen
 ### What isn't covered
 
 - **Hydroponics basins and planters.** They're buildings, not growing zones.
-- **Food a colonist fetches.** Colonists can still pick up food from the zone to tame, train, or feed an animal.
 - **Predators' kills.** An animal that hunts eats its prey where it falls, even in a zone. It won't go back later for a corpse lying there.
-- **Food outside the zone.** Once the harvest is in a stockpile, use an allowed area to protect it.
 
 ### Pens
 
-A pen marker shows how much nutrition grows in its pen each day, and how much food lies in it. Both leave out zones where nibbling is off, so the numbers show what the animals can really eat. The zones still count towards the pen's size.
-
-RimWorld bases nutrition growth on the wild plants the soil could grow, not on your crops, with or without this mod. A pen full of haygrass grows more food than its marker says.
+A pen marker shows how much nutrition grows in its pen each day, and how much food lies in it. Both leave out zones where nibbling is off, so they don't count food the animals can't eat. The zones still count towards the pen's size.
 
 ## Compatibility
 
-- **Requires Harmony.** My other mods don't, but RimWorld has no other way to add a button to a growing zone, or to leave food out of the search animals do. See [How it's done](#how-its-done).
+- **Requires Harmony.** See [How it's done](#how-its-done).
 - **Animals and crops from other mods:** should work, as long as they use RimWorld's own food search and growing zones. An animal with its own way of finding food isn't covered.
-- **Grazing Area:** does something different. It lets livestock graze in an area without fences.
+- **Grazing Area:** no conflict. That mod does something different: it lets livestock graze in an area without fences.
 - **Existing saves:** safe to add. If you remove it, RimWorld logs an error the first time you load the save, then carries on without it.
 
 ## Translations
