@@ -105,7 +105,7 @@ It checks formatting and code style (`.editorconfig`), runs .NET's analyzers wit
 
 What animals really do, the button, and saving can only be checked in-game, with the checklist in [PLAYTESTING.md](PLAYTESTING.md).
 
-GitHub CI runs the same checks on every pull request, except building the mod itself and the integration tests: those need RimWorld's own files, which can't be put on GitHub.
+GitHub CI runs the same checks on every pull request, except building the mod itself and the integration tests, which need RimWorld installed. Run the script before each release to cover those.
 
 ## Publishing
 
