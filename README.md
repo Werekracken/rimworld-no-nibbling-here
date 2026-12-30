@@ -2,6 +2,8 @@
 
 A RimWorld 1.7 mod that stops your pets and livestock eating in your growing zones. They leave everything in new growing zones alone. To let them eat in a zone, select it and turn on **Allow nibbling**.
 
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861874400)**
+
 ## Requirements
 
 - RimWorld 1.7
